@@ -82,6 +82,24 @@ test.describe('ryan.war.re resume', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Ryan Warren' })).toBeVisible()
   })
 
+  for (const setup of ['explicit dark theme', 'system dark preference'] as const) {
+    test(`prints black on white with ${setup}`, async ({ page }) => {
+      if (setup === 'explicit dark theme') {
+        await page.addInitScript(() => window.localStorage.setItem('theme', 'dark'))
+      }
+      await page.emulateMedia({ media: 'print', colorScheme: 'dark' })
+      await page.goto('/n')
+      const body = page.locator('body')
+      await expect(body).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+      await expect(body).toHaveCSS('color', 'rgb(0, 0, 0)')
+      await expect(page.locator('a[href^="http"]').first()).toHaveCSS('color', 'rgb(0, 0, 0)')
+      await expect(page.getByRole('heading', { level: 2 }).first()).toHaveCSS(
+        'border-bottom-color',
+        'rgb(0, 0, 0)'
+      )
+    })
+  }
+
   test('content route has no detectable accessibility violations', async ({ page }) => {
     await page.goto('/n')
     const { violations } = await new AxeBuilder({ page }).analyze()

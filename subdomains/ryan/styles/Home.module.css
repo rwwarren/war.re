@@ -149,7 +149,7 @@
     padding: 0;
   }
   .main h2 {
-    border-bottom-color: #000;
+    border-bottom-color: #000 !important;
   }
   /* Keep each role/entry on one page when the resume is printed or saved
      as a PDF. */

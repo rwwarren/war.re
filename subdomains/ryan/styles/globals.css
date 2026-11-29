@@ -48,16 +48,18 @@ a:focus-visible {
   color: #b8a7e8;
 }
 
+/* !important: the dark-theme rules above are more specific than a plain
+   `body`/`a` selector, and print must be black-on-white regardless of theme. */
 @media print {
   body {
-    background-color: #fff;
-    color: #000;
+    background-color: #fff !important;
+    color: #000 !important;
     font-size: 11pt;
   }
 
   a,
   a:visited {
-    color: inherit;
+    color: inherit !important;
     text-decoration: none;
   }
 }

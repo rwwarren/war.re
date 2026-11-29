@@ -3,6 +3,7 @@
 #   - main:    Jest unit tests in main/
 #   - main-e2e: Playwright V8 coverage from main/'s UI smoke tests (what the
 #     browser actually executes, complementing the unit tests)
+#   - ryan-e2e: the same, for subdomains/ryan's UI smoke tests
 coverage:
   status:
     project:
@@ -21,6 +22,11 @@ coverage:
         threshold: 1%
         flags:
           - main-e2e
+      ryan-e2e:
+        target: auto
+        threshold: 1%
+        flags:
+          - ryan-e2e
     patch:
       default:
         target: 90%
@@ -38,6 +44,10 @@ flags:
   main-e2e:
     paths:
       - main
+    carryforward: true
+  ryan-e2e:
+    paths:
+      - subdomains/ryan
     carryforward: true
 
 comment:

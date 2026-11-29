@@ -58,6 +58,13 @@ jobs:
               continue
             fi
             f="$dir/package.json"
+            # Several alerts can hit one package; keep the highest patched
+            # version so a later, lower one can't reopen a vulnerable range.
+            cur=$(jq -r --arg p "$pkg" '.resolutions[$p] // "" | ltrimstr("^")' "$f")
+            if [ -n "$cur" ] && [ "$(printf '%s\n%s\n' "$cur" "$patched" | sort -V | tail -n1)" = "$cur" ]; then
+              echo "Keep $pkg ^$cur in $f (>= ^$patched)"
+              continue
+            fi
             tmp=$(mktemp)
             jq --arg p "$pkg" --arg v "^$patched" '.resolutions[$p] = $v' "$f" >"$tmp"
             mv "$tmp" "$f"

@@ -45,7 +45,8 @@ printf '%s\n' "$VERCEL_IGNORE" > subdomains/ryan/vercel.json
 printf '%s\n' "$VERCEL_IGNORE" > vercel.json
 
 git add -A
-git commit -q -m "screenshots: PR #${PR} @ ${SHORT}"
+# Re-runs for the same SHA produce no diff; commit would exit 1 under set -e.
+git diff --cached --quiet || git commit -q -m "screenshots: PR #${PR} @ ${SHORT}"
 git push -q origin pr-screenshots
 cd ..
 
@@ -71,9 +72,11 @@ RAW="https://raw.githubusercontent.com/${REPO}/pr-screenshots/pr-${PR}/${SHORT}"
 
 # Post a new sticky comment or update the existing one.
 jq -n --arg body "$(cat body.md)" '{body: $body}' > payload.json
+# --jq runs once per page, so emit one id per match and take the first line.
+# sed (not head) so gh never hits SIGPIPE under pipefail.
 existing=$(gh api "repos/${REPO}/issues/${PR}/comments" --paginate \
-  --jq '[.[] | select(.body | startswith("<!-- pr-screenshots-bot -->"))][0].id')
-if [ -n "$existing" ] && [ "$existing" != "null" ]; then
+  --jq '.[] | select(.body | startswith("<!-- pr-screenshots-bot -->")) | .id' | sed -n 1p)
+if [ -n "$existing" ]; then
   gh api -X PATCH "repos/${REPO}/issues/comments/${existing}" --input payload.json
 else
   gh api -X POST "repos/${REPO}/issues/${PR}/comments" --input payload.json

@@ -1,5 +1,4 @@
 import Head from 'next/head'
-import Image from 'next/image'
 import styles from '@/styles/Home.module.css'
 import Link from 'next/link'
 import ThemeToggle from '@/components/ThemeToggle'
@@ -39,52 +38,54 @@ export default function Home() {
       <ThemeToggle />
       <main className={styles.main}>
         <div className={styles.center}>
-          <h1>Ryan Warren</h1>
-          <div className={styles.subtitle}>
-            <h2>Software Engineer</h2>
+          <div>
+            <h1>Ryan Warren</h1>
+            <h2 className={styles.subtitle}>Software Engineer</h2>
           </div>
-          <div className={styles.info}>
-            Hi! I am Seattle based Software Engineer currently working for{' '}
-            <Link href="https://stripe.com/" target="_blank" rel="noopener noreferrer">
-              Stripe
-            </Link>
-            .
+          <div className={styles.intro}>
+            <p>
+              Hi! I’m a Seattle-based software engineer, currently working at{' '}
+              <Link href="https://stripe.com/" target="_blank" rel="noopener noreferrer">
+                Stripe
+              </Link>
+              .
+            </p>
+            <p>
+              I’m working on random projects — see{' '}
+              <Link href="https://wrixton.xyz/" target="_blank" rel="noopener noreferrer">
+                wrixton.xyz
+              </Link>{' '}
+              for the latest.
+            </p>
+            <p>
+              To learn a little more, see my{' '}
+              <Link href="https://ryan.war.re/n" target="_blank" rel="noopener noreferrer">
+                résumé
+              </Link>
+              .
+            </p>
           </div>
-          <div className={styles.info}>
-            I am currently working on random projects. Check out{' '}
-            <Link href="https://wrixton.xyz/" target="_blank" rel="noopener noreferrer">
-              wrixton.xyz
-            </Link>{' '}
-            to see the latest.
-          </div>
-          <div className={styles.info}>
-            If you would like to learn a little more, see my{' '}
-            <Link href="https://ryan.war.re/n" target="_blank" rel="noopener noreferrer">
-              resume
-            </Link>
-            .
-          </div>
-          <div className={styles.images}>
+          <nav className={styles.links} aria-label="Profiles">
             <Link href="https://github.com/rwwarren" target="_blank" rel="noopener noreferrer">
-              <Image src="/github.svg" alt="Github link" width={30} height={30} />
+              GitHub
             </Link>
             <Link
               href="https://linkedin.com/in/ryanwwarren"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Image src="/linkedin.svg" alt="Linkedin link" width={30} height={30} />
+              LinkedIn
             </Link>
             <Link
               href="http://stackoverflow.com/users/1879792/ryan-warren"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Image src="/stackoverflow.svg" alt="Stack Overflow link" width={30} height={30} />
+              Stack Overflow
             </Link>
-          </div>
+          </nav>
         </div>
-        <div className={styles.footer}>&copy; {new Date().getFullYear()} war.re</div>
+        <footer className={styles.footer}>&copy; {new Date().getFullYear()} war.re</footer>
       </main>
     </>
   )

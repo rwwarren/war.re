@@ -12,7 +12,7 @@ describe('war.re content page', () => {
   })
 
   it('renders the resume link to the ryan subdomain', () => {
-    const resume = screen.getByRole('link', { name: 'resume' })
+    const resume = screen.getByRole('link', { name: 'résumé' })
     expect(resume).toHaveAttribute('href', 'https://ryan.war.re/n')
   })
 
@@ -27,25 +27,23 @@ describe('war.re content page', () => {
     }
   })
 
-  it('gives every social icon descriptive alt text', () => {
-    expect(screen.getByAltText('Github link')).toBeInTheDocument()
-    expect(screen.getByAltText('Linkedin link')).toBeInTheDocument()
-    expect(screen.getByAltText('Stack Overflow link')).toBeInTheDocument()
-  })
-
-  it('links each social icon to the right profile', () => {
-    expect(screen.getByRole('link', { name: 'Github link' })).toHaveAttribute(
+  it('links each profile by name', () => {
+    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
       'href',
       'https://github.com/rwwarren'
     )
-    expect(screen.getByRole('link', { name: 'Linkedin link' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
       'href',
       'https://linkedin.com/in/ryanwwarren'
     )
-    expect(screen.getByRole('link', { name: 'Stack Overflow link' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Stack Overflow' })).toHaveAttribute(
       'href',
       'http://stackoverflow.com/users/1879792/ryan-warren'
     )
+  })
+
+  it('groups the profile links in a labelled nav', () => {
+    expect(screen.getByRole('navigation', { name: 'Profiles' })).toBeInTheDocument()
   })
 
   it('links Stripe and wrixton.xyz in the body copy', () => {

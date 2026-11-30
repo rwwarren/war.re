@@ -1,31 +1,10 @@
 .main {
   display: flex;
   flex-direction: column;
-  padding: clamp(1rem, 6vw, 6rem);
-  padding-bottom: max(clamp(1rem, 6vw, 6rem), env(safe-area-inset-bottom));
   min-height: 100vh;
   min-height: 100dvh;
-}
-
-.footer {
-  text-align: center;
-  padding-top: 1rem;
-}
-
-.info a:hover {
-  color: #565656;
-}
-
-.images img:hover {
-  opacity: 0.5;
-}
-
-.info a {
-  text-decoration: underline;
-}
-
-.subtitle h2 {
-  font-weight: normal;
+  /* Top padding keeps the fixed theme toggle clear of the content. */
+  padding: 4rem 1.5rem 0;
 }
 
 .center {
@@ -33,52 +12,48 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  position: relative;
+  gap: 2rem;
   width: 100%;
-  max-width: 40em;
-  margin-left: auto;
-  margin-right: auto;
-  padding: clamp(1rem, 4vw, 2rem) 0;
+  max-width: 35rem;
+  margin: 0 auto;
+  padding: 2rem 0;
 }
 
-.info {
-  padding-top: 0.5em;
-  font-size: 1.1em;
+.subtitle {
+  margin-top: 0.75rem;
+  font-size: 1.375rem;
+  font-weight: normal;
+  font-style: italic;
+  color: var(--muted);
 }
 
-.images {
+.intro {
   display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding-top: 0.5em;
-  /* Cancel the first link's tap-target padding so the icons stay visually
-     aligned with the text above. */
-  margin-left: -7px;
+  flex-direction: column;
+  gap: 0.625rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
 }
 
-/* 30px icon + 7px padding per side = 44px minimum tap target. */
-.images a {
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+
+/* 44px minimum tap target for each profile link. */
+.links a {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 7px;
+  min-height: 44px;
 }
 
-@media (prefers-color-scheme: dark) {
-  /* The social icons are dark glyphs with no fill of their own. */
-  :root:not([data-theme='light']) .images img {
-    filter: invert(1);
-  }
-
-  :root:not([data-theme='light']) .info a:hover {
-    color: #a8a8a8;
-  }
-}
-
-:root[data-theme='dark'] .images img {
-  filter: invert(1);
-}
-
-:root[data-theme='dark'] .info a:hover {
-  color: #a8a8a8;
+.footer {
+  padding: 1.5rem 0;
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
 }

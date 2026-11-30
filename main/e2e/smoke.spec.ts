@@ -30,11 +30,12 @@ test.describe('war.re main site', () => {
     }
   })
 
-  test('social icons expose descriptive alt text', async ({ page }) => {
+  test('profile links are visible and named', async ({ page }) => {
     await page.goto('/n')
-    await expect(page.getByAltText('Github link')).toBeVisible()
-    await expect(page.getByAltText('Linkedin link')).toBeVisible()
-    await expect(page.getByAltText('Stack Overflow link')).toBeVisible()
+    const profiles = page.getByRole('navigation', { name: 'Profiles' })
+    await expect(profiles.getByRole('link', { name: 'GitHub' })).toBeVisible()
+    await expect(profiles.getByRole('link', { name: 'LinkedIn' })).toBeVisible()
+    await expect(profiles.getByRole('link', { name: 'Stack Overflow' })).toBeVisible()
   })
 
   test('exposes the canonical and Open Graph metadata', async ({ page }) => {

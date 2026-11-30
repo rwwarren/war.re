@@ -1,18 +1,36 @@
+/* Cool off-white paper, near-black ink and a single blue accent, inverted for
+   dark mode. The serif itself is loaded by next/font in _app.tsx; the stack
+   here is only the fallback before it arrives. */
 :root {
+  --bg: #f4f5f6;
+  --ink: #121418;
+  --muted: #5a5f67;
+  --accent: #2f49d1;
+  color-scheme: light;
+  background-color: var(--bg);
+  color: var(--ink);
   font-family:
-    Baskerville, 'Baskerville Old Face', 'Hoefler Text', Garamond, 'Times New Roman', serif;
-  background-image: url(/small_steps.png);
+    Baskerville, 'Baskerville Old Face', 'Hoefler Text', Georgia, 'Times New Roman', serif;
 }
 
-h1 {
-  font-weight: normal;
-  font-size: clamp(2.5rem, 10vw, 4em);
-  line-height: 1.1;
-  word-break: break-word;
+@media (prefers-color-scheme: dark) {
+  /* An explicit "light" choice (data-theme) overrides the system preference. */
+  :root:not([data-theme='light']) {
+    --bg: #0e1012;
+    --ink: #e8eaed;
+    --muted: #9ba1a8;
+    --accent: #93a5ff;
+    color-scheme: dark;
+  }
 }
 
-svg {
-  padding: 0.2em;
+/* Explicit "dark" choice wins even when the system prefers light. */
+:root[data-theme='dark'] {
+  --bg: #0e1012;
+  --ink: #e8eaed;
+  --muted: #9ba1a8;
+  --accent: #93a5ff;
+  color-scheme: dark;
 }
 
 * {
@@ -27,31 +45,27 @@ body {
   overflow-x: hidden;
 }
 
+h1 {
+  font-weight: normal;
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  word-break: break-word;
+}
+
 a {
   color: inherit;
-  text-decoration: none;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent);
 }
 
 a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
   border-radius: 2px;
-}
-
-@media (prefers-color-scheme: dark) {
-  /* Same staircase tile with the contrast flipped: #121212 base, #272727
-     steps. The light tile is opaque, so it can't be reused here. An
-     explicit "light" choice (data-theme) overrides the system preference. */
-  :root:not([data-theme='light']) {
-    background-image: url(/small_steps_dark.png);
-    background-color: #121212;
-    color: #e8e8e8;
-  }
-}
-
-/* Explicit "dark" choice wins even when the system prefers light. */
-:root[data-theme='dark'] {
-  background-image: url(/small_steps_dark.png);
-  background-color: #121212;
-  color: #e8e8e8;
 }

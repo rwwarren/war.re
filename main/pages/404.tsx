@@ -14,9 +14,11 @@ export default function NotFound() {
       <main className={styles.main}>
         <div className={styles.center}>
           <h1>404</h1>
-          <div className={styles.info}>This page doesn&apos;t exist.</div>
-          <div className={styles.info}>
-            <Link href="/">Back to home</Link>
+          <div className={styles.intro}>
+            <p>This page doesn’t exist.</p>
+            <p>
+              <Link href="/">Back to home</Link>
+            </p>
           </div>
         </div>
       </main>

@@ -4,5 +4,12 @@
     "deploymentEnabled": {
       "pr-screenshots": false
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/n",
+      "permanent": false
+    }
+  ]
 }

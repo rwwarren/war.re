@@ -107,7 +107,13 @@ closes, so it does not accumulate old screenshots.
 - Each app is its own Vercel project, and a push used to build both. The
   `ignoreCommand` in each `vercel.json` skips the build when nothing under that
   app's directory has changed since the branch's last successful deployment
-  (`VERCEL_GIT_PREVIOUS_SHA`). A branch's first push always builds.
+  (`VERCEL_GIT_PREVIOUS_SHA`). A branch's first push always builds, and so does
+  any push where that commit is gone from the clone (a force-pushed or
+  rebased branch, such as a Dependabot rebase, or a branch recreated after its
+  PR merged). The command exits 1 there: Vercel fails the deployment on any
+  exit code but 0 (skip) and 1 (build), and a bare `git diff` against a
+  missing commit exits 128. `__tests__/vercelIgnore.test.ts` in each app runs
+  the real command against each case.
 - The `pr-screenshots` branch holds no app, so Vercel must not try to deploy it.
   `git.deploymentEnabled` in `main/vercel.json` and `subdomains/ryan/vercel.json`
   disables that branch for both Vercel projects, and `post-screenshots.sh` writes

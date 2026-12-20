@@ -44,7 +44,7 @@
   "resolutions": {
     "brace-expansion": "^2.0.2",
     "braces": "^3.0.3",
-    "cross-spawn": "^7.0.6",
+    "cross-spawn": "^7.1.2",
     "flatted": "^3.4.2",
     "micromatch": "^4.0.8",
     "@babel/runtime": "^7.27.0",

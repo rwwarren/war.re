@@ -1,5 +1,6 @@
 import React from 'react'
 import Document from '../pages/_document'
+import { agentLinks } from '@/lib/agentLinks'
 import { themeInitScript } from '@/lib/theme'
 
 // `<Html>`/`<Main>`/`<NextScript>` throw when actually rendered outside
@@ -18,6 +19,20 @@ describe('_document', () => {
     const tree = Document() as React.ReactElement<{ lang: string }>
     expect(typeName(tree)).toBe('Html')
     expect(tree.props.lang).toBe('en')
+  })
+
+  it('points agents at llms.txt and the resume MCP server from every page', () => {
+    const tree = Document() as React.ReactElement<{ children: React.ReactNode }>
+    const head = (
+      React.Children.toArray(tree.props.children) as React.ReactElement[]
+    )[0] as React.ReactElement<{ children: React.ReactNode }>
+    expect(typeName(head)).toBe('Head')
+    const links = (React.Children.toArray(head.props.children) as React.ReactElement[])
+      .filter((child) => typeName(child) === 'link')
+      .map((child) => child.props)
+    expect(links).toEqual(
+      agentLinks.map(({ rel, href, type, title }) => ({ rel, href, type, title }))
+    )
   })
 
   it('embeds the theme-init script before Main so it runs before hydration', () => {

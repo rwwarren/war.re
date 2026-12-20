@@ -43,5 +43,14 @@ email address).
 
 ## For agents
 
-`public/llms.txt` points agents at the resume MCP server and `resume.json`,
-and the page's head links the JSON as an `alternate`.
+`public/llms.txt` points agents at the resume MCP server and `resume.json`.
+Agents that land on a page instead are pointed onward two ways, from one list
+in `lib/agentLinks.ts`:
+
+- every page's `<head>` (`_document.tsx`, so the `/` redirect shell and the 404
+  too) has `rel="describedby"` to `llms.txt` (the llms.txt spec's link),
+  `rel="alternate"` to `resume.json`, and `rel="mcp"` to the MCP server (a
+  convention some MCP clients read, not a registered relation);
+- `vercel.json` sends the same as an HTTP `Link` header on every path.
+
+`__tests__/agentLinks.test.ts` fails if the header and the list drift apart.

@@ -1,5 +1,6 @@
 import React from 'react'
 import Document from '../pages/_document'
+import { agentLinks } from '@/lib/agentLinks'
 import { themeInitScript } from '@/lib/theme'
 
 // `<Html>`/`<Main>`/`<NextScript>` throw when actually rendered outside
@@ -9,6 +10,10 @@ import { themeInitScript } from '@/lib/theme'
 // tree* (a plain `React.createElement` graph; calling `Document()` never
 // invokes those components' render functions) by component name, without
 // importing next/document here at all.
+function headChildren(head: React.ReactElement<{ children: React.ReactNode }>) {
+  return React.Children.toArray(head.props.children) as React.ReactElement[]
+}
+
 function typeName(element: React.ReactElement): string {
   return typeof element.type === 'string' ? element.type : (element.type as { name: string }).name
 }
@@ -27,12 +32,21 @@ describe('_document', () => {
     )[0] as React.ReactElement<{
       children: React.ReactNode
     }>
-    const formatDetection = React.Children.only(head.props.children) as React.ReactElement<{
-      name: string
-      content: string
-    }>
-    expect(formatDetection.props.name).toBe('format-detection')
+    const formatDetection = headChildren(head).find(
+      (child) => (child.props as { name?: string }).name === 'format-detection'
+    ) as React.ReactElement<{ content: string }>
     expect(formatDetection.props.content).toBe('telephone=no, date=no, email=no, address=no')
+  })
+
+  it('points agents at llms.txt, the resume JSON and the MCP server from every page', () => {
+    const tree = Document() as React.ReactElement<{ children: React.ReactNode }>
+    const head = (React.Children.toArray(tree.props.children) as React.ReactElement[])[0]
+    const links = headChildren(head as React.ReactElement<{ children: React.ReactNode }>)
+      .filter((child) => typeName(child) === 'link')
+      .map((child) => child.props)
+    expect(links).toEqual(
+      agentLinks.map(({ rel, href, type, title }) => ({ rel, href, type, title }))
+    )
   })
 
   it('embeds the theme-init script before Main so it runs before hydration', () => {

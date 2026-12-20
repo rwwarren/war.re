@@ -51,14 +51,6 @@ export default function Home() {
           content="Ryan Warren, Software Engineer, Stripe, Resume, Java, Ruby, React, Scala, Go, Seattle"
         />
         <link rel="icon" href="/favicon.ico" />
-        {/* For agents: the same resume as data. llms.txt points them at the
-            resume MCP server too. */}
-        <link
-          rel="alternate"
-          type="application/json"
-          href="https://ryan.war.re/resume.json"
-          title="Ryan Warren - Resume (JSON)"
-        />
       </Head>
       <ThemeToggle />
       <main className={styles.main}>

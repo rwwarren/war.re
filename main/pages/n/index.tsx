@@ -62,6 +62,14 @@ export default function Home() {
             <Link href="https://ryan.war.re/n" target="_blank" rel="noopener noreferrer">
               resume
             </Link>
+            , or point your agent at its{' '}
+            <Link
+              href="https://mcp.wrixton.xyz/servers/resume"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              MCP&nbsp;server
+            </Link>
             .
           </div>
           <div className={styles.images}>

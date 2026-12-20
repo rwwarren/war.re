@@ -53,6 +53,26 @@ test.describe('ryan.war.re resume', () => {
     )
   })
 
+  test('publishes the resume for agents: JSON, llms.txt and the MCP server', async ({
+    page,
+    request,
+  }) => {
+    await page.goto('/n')
+    await expect(page.locator('link[rel="alternate"][type="application/json"]')).toHaveAttribute(
+      'href',
+      'https://ryan.war.re/resume.json'
+    )
+    const json = await request.get('/resume.json')
+    expect(json.ok()).toBe(true)
+    expect(json.headers()['content-type']).toContain('application/json')
+    const resume = await json.json()
+    expect(resume.name).toBe('Ryan Warren')
+    expect(resume.work.length).toBeGreaterThan(0)
+    const llms = await request.get('/llms.txt')
+    expect(llms.ok()).toBe(true)
+    expect(await llms.text()).toContain('https://mcp.wrixton.xyz/resume/mcp')
+  })
+
   test('root redirects visitors to the content route', async ({ page }) => {
     await page.goto('/')
     // `/` is a meta-refresh shell that forwards to `/n`.

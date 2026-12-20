@@ -1,0 +1,23 @@
+# war.re
+
+> The personal site of Ryan Warren, a Seattle-based Software Engineer at Stripe. His resume is at ryan.war.re, and agents can read it from a public MCP server.
+
+## Resume
+
+- [Resume MCP server](https://mcp.wrixton.xyz/resume/mcp): a remote MCP server (Streamable HTTP, JSON-RPC over POST), public, so no token or key is needed. Tools: `get_resume`, `list_roles`, `get_skills` and `search_resume`.
+- [Server docs](https://mcp.wrixton.xyz/servers/resume): each tool's parameters and a sample answer.
+- [Resume page](https://ryan.war.re/n): the resume as people see it.
+- [resume.json](https://ryan.war.re/resume.json): the same resume as JSON.
+- [ryan.war.re/llms.txt](https://ryan.war.re/llms.txt): more on the resume's data.
+
+Add the server to Claude Code:
+
+```bash
+claude mcp add --transport http ryan-resume https://mcp.wrixton.xyz/resume/mcp
+```
+
+## Optional
+
+- [Wrixton MCP servers](https://mcp.wrixton.xyz): Ryan's other MCP servers, some of them public.
+- [wrixton.xyz](https://wrixton.xyz): side projects and the blog.
+- [GitHub](https://github.com/rwwarren)

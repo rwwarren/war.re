@@ -16,6 +16,15 @@ describe('war.re content page', () => {
     expect(resume).toHaveAttribute('href', 'https://ryan.war.re/n')
   })
 
+  it('points agents at the resume MCP server', () => {
+    // A non-breaking space keeps the link's two words on one line.
+    const mcp = screen.getByRole('link', { name: /^MCP\sserver$/ })
+    expect(mcp).toHaveAttribute('href', 'https://mcp.wrixton.xyz/servers/resume')
+    expect(mcp.closest('div')).toHaveTextContent(
+      'see my resume, or point your agent at its MCP server.'
+    )
+  })
+
   it('opens every external link safely (target + noopener)', () => {
     const externalLinks = screen
       .getAllByRole('link')

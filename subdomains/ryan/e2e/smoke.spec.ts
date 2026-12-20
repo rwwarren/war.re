@@ -73,6 +73,21 @@ test.describe('ryan.war.re resume', () => {
     expect(await llms.text()).toContain('https://mcp.wrixton.xyz/resume/mcp')
   })
 
+  // Many fetchers read the HTML without running it or following the root's
+  // meta refresh, so every page's <head> points agents onward.
+  for (const path of ['/', '/n', '/this-route-does-not-exist']) {
+    test(`${path} points agents at llms.txt and the MCP server in its head`, async ({
+      request,
+    }) => {
+      const html = await (await request.get(path)).text()
+      expect(html).toContain('<link rel="describedby" href="https://ryan.war.re/llms.txt"')
+      expect(html).toContain('<link rel="mcp" href="https://mcp.wrixton.xyz/resume/mcp"')
+      expect(html).toContain(
+        '<link rel="alternate" href="https://ryan.war.re/resume.json" type="application/json"'
+      )
+    })
+  }
+
   test('root redirects visitors to the content route', async ({ page }) => {
     await page.goto('/')
     // `/` is a meta-refresh shell that forwards to `/n`.

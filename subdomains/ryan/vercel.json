@@ -4,5 +4,16 @@
     "deploymentEnabled": {
       "pr-screenshots": false
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://ryan.war.re/llms.txt>; rel=\"describedby\", <https://ryan.war.re/resume.json>; rel=\"alternate\"; type=\"application/json\", <https://mcp.wrixton.xyz/resume/mcp>; rel=\"mcp\""
+        }
+      ]
+    }
+  ]
 }

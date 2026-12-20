@@ -26,6 +26,8 @@ yarn e2e        # Playwright UI smoke tests (run `yarn build` first)
 
 - `main/` — Next.js app for war.re (pages router)
 - `subdomains/ryan/` — Next.js app for the ryan.war.re resume
+- The resume's content is `subdomains/ryan/public/resume.json`: the page renders from it and the resume MCP server (`mcp.wrixton.xyz/resume/mcp`, rwwarren/mcp repo) reads it from ryan.war.re, so edit the JSON, not the page
+- `public/llms.txt` in each app points agents at the resume MCP server
 - `/` meta-refreshes to `/n` (the content route) — static export, no server rewrites
 
 ## Conventions

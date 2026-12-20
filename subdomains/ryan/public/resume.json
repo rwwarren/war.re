@@ -1,0 +1,209 @@
+{
+  "name": "Ryan Warren",
+  "location": "Seattle, WA",
+  "url": "https://ryan.war.re/n",
+  "profiles": [
+    {
+      "network": "LinkedIn",
+      "label": "linkedin.com/in/ryanwwarren",
+      "url": "https://www.linkedin.com/in/ryanwwarren"
+    },
+    {
+      "network": "GitHub",
+      "label": "github.com/rwwarren",
+      "url": "https://github.com/rwwarren"
+    }
+  ],
+  "skills": {
+    "technologies": [
+      { "name": "Java", "url": "https://www.java.com/" },
+      { "name": "Ruby", "url": "https://www.ruby-lang.org/" },
+      { "name": "React", "url": "https://react.dev/" },
+      { "name": "Scala", "url": "https://www.scala-lang.org/" },
+      { "name": "Go", "url": "https://go.dev/" },
+      { "name": "PHP", "url": "https://www.php.net/" },
+      { "name": "C++", "url": "https://www.cplusplus.com/" },
+      { "name": "git", "url": "https://git-scm.com/" },
+      { "name": "Bash", "url": "https://www.gnu.org/software/bash/" },
+      { "name": "MySQL", "url": "https://www.mysql.com/" },
+      { "name": "PostgreSQL", "url": "https://www.postgresql.org/" }
+    ],
+    "editors": [
+      { "name": "Claude Code", "url": "https://claude.ai/code" },
+      { "name": "Cursor", "url": "https://cursor.sh" },
+      { "name": "Vim", "url": "https://www.vim.org/" },
+      { "name": "IntelliJ", "url": "https://www.jetbrains.com/idea/" },
+      { "name": "vscode", "url": "https://code.visualstudio.com/" }
+    ]
+  },
+  "focus": "Excited by backend and full stack platform development, with a curiosity for security and AI",
+  "work": [
+    {
+      "title": "Senior Software Engineer",
+      "company": "Stripe",
+      "companyUrl": "https://stripe.com",
+      "team": "Internal Tools",
+      "start": "2024-03",
+      "end": null,
+      "highlights": ["Internal Tools for Stripes to complete their jobs"]
+    },
+    {
+      "title": "Software Engineer II",
+      "company": "Stripe",
+      "companyUrl": "https://stripe.com",
+      "team": "Internal Tools",
+      "start": "2021-03",
+      "end": "2024-02",
+      "highlights": ["Internal Tools for Stripes to complete their jobs"]
+    },
+    {
+      "title": "Software Engineer II",
+      "company": "Amazon",
+      "companyUrl": "https://amazon.com",
+      "team": "Ads",
+      "start": "2019-07",
+      "end": "2021-02",
+      "highlights": [
+        "Built the library used to connect advertisements across the entire stack in under 3 milliseconds",
+        "Mentor interns and junior engineers to help them achieve their career goals",
+        "Designed and implemented cross organization projects to improve monetization, fill rate and latency"
+      ]
+    },
+    {
+      "title": "Software Engineer",
+      "company": "Amazon",
+      "companyUrl": "https://amazon.com",
+      "team": "Ads",
+      "start": "2017-07",
+      "end": "2019-06",
+      "highlights": [
+        "Rebuilt and own the advertising configuration frontend service which is used for millions of dollars of revenue",
+        "Onboarded and worked with partner teams to implement our services onto their Amazon page",
+        "Created tools which save page owners and program managers hours when creating or reporting on ads"
+      ]
+    },
+    {
+      "title": "Software Engineer II",
+      "company": "Porch",
+      "companyUrl": "https://porch.com",
+      "start": "2016-08",
+      "end": "2017-07",
+      "highlights": [
+        "Built tools to manage billing of our clients to reduce reliance on manual salesperson management",
+        "Created and own the subscription administration service, which delivers our product to consumers",
+        "Worked to integrate lead distribution pacing that increased homeowner delight with our product"
+      ]
+    },
+    {
+      "title": "Software Engineer",
+      "company": "Porch",
+      "companyUrl": "https://porch.com",
+      "start": "2015-07",
+      "end": "2016-08",
+      "highlights": [
+        "Designed and implemented APIs for clients to access all necessary data, which improved user experience",
+        "Enhanced accuracy of ecommerce system while creating testing tools",
+        "Wrote tools to more accurately categorize leads submitted, thereby improving efficiency of distribution"
+      ]
+    },
+    {
+      "title": "Software Engineer Intern",
+      "company": "Ticketmaster/Live Nation",
+      "companyUrl": "https://ticketmaster.com",
+      "team": "Commerce, Order Processing",
+      "start": "2015-03",
+      "end": "2015-06",
+      "highlights": [
+        "Involved in developing applications for purchasing tickets from computers and mobile devices, through the core systems that process the order, and out to metrics and monitoring tools",
+        "Participated in all aspects of the development process including planning, design, implementation, and support",
+        "Committed code on highly scalable applications generating millions of dollars in revenue every day"
+      ]
+    },
+    {
+      "title": "Software Engineer Intern",
+      "company": "Ticketmaster/Live Nation",
+      "companyUrl": "https://ticketmaster.com",
+      "team": "Commerce, Order Processing",
+      "start": "2014-06",
+      "end": "2014-12",
+      "highlights": [
+        "Involved in developing applications for purchasing tickets from computers and mobile devices, through the core systems that process the order, and out to metrics and monitoring tools",
+        "Participated in all aspects of the development process including planning, design, implementation, and support",
+        "Committed code on highly scalable applications generating millions of dollars in revenue every day"
+      ]
+    },
+    {
+      "title": "Web Development Intern",
+      "company": "Sporcle",
+      "companyUrl": "https://sporcle.com",
+      "start": "2013-06",
+      "end": "2014-06",
+      "highlights": [
+        "Designed and implemented a 3rd party API in PHP to allow 3 companies access to game data",
+        "Created API authentication and rate limiting with Redis to control access companies using the API",
+        "Improved server testing by creating an endpoint testing application using PHP and cURL to ensure different endpoints on the site are up and running",
+        "Learned Objective C by delving through current applications to create new game applications"
+      ]
+    },
+    {
+      "title": "Technical Student Assistant",
+      "company": "University of Washington",
+      "companyUrl": "https://washington.edu",
+      "start": "2012-06",
+      "end": "2013-10",
+      "highlights": [
+        "Troubleshot application and network issues by using research to ensure computer uptime",
+        "Imaged and configured hundreds of machines for students use to guarantee student access to tools",
+        "Installed and administered 12 physical servers which upgraded current backend infrastructure",
+        "Trained 2 new employees through hands-on work to strengthen capability of independent work"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "name": "PiDuinoLock",
+      "url": "https://github.com/rwwarren/door-lock/",
+      "start": "2013-07",
+      "end": "2017-05",
+      "highlights": [
+        "Created an automated door deadbolt using a Raspberry Pi and Arduino, which unlocks a door",
+        "Programmed in Java, Objective C, Arduino implementation of Wiring, PHP, and MySQL learn integration",
+        "Utilized 3rd party API ([Authy](https://www.authy.com)) for 2 factor authentication to learn about implementing security",
+        "Planned to expand easily to use Bluetooth and a [Nymi](https://www.nymi.com) by using object oriented design"
+      ]
+    },
+    {
+      "name": "Coursework: Data Structures and Algorithms",
+      "start": "2013-01",
+      "end": "2014-06",
+      "highlights": [
+        "Implemented a HashMap with an array using separate chaining increasing knowledge of Java",
+        "Created a Heap with a comparator and deque to solve a maze using an array to learn about deques",
+        "Drew stars on a drawingpanel using guava collections to understand how to use Java collections",
+        "Implemented breadth first search, depth first search, and Dijkstra's algorithm to a graph class",
+        "Modified a quicksort algorithm and used runtimes to compare sorting algorithms to learn benefits of each"
+      ]
+    },
+    {
+      "name": "Web Programming",
+      "start": "2010-01",
+      "end": null,
+      "highlights": [
+        "Operated websites like [wrixton.net](https://wrixton.net), [wrixton.com](https://wrixton.com), and [wrixton.xyz](https://wrixton.xyz) for {years} years using a host service to learn about web hosting and programming",
+        "Created blog and fraternity website using [WordPress](https://wordpress.org) and [phpBB](https://phpBB.com) to build codeless sites with tools",
+        "Realized about source control and merging by using [Bitbucket](https://bitbucket.org) and [GitHub](https://github.com) for Git source control which helped"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Science in Computer Science and Software Engineering",
+      "institution": "University of Washington",
+      "url": "https://washington.edu",
+      "graduated": "2015-06",
+      "highlights": [
+        "Relevant Courses: Object oriented programming, software engineering techniques, management principles, algorithms in C++, data structures in Java, and algorithms in Java"
+      ]
+    }
+  ]
+}

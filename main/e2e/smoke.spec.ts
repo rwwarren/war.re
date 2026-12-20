@@ -46,6 +46,17 @@ test.describe('war.re main site', () => {
     )
   })
 
+  test('points agents at the resume MCP server', async ({ page, request }) => {
+    await page.goto('/n')
+    await expect(page.getByRole('link', { name: 'MCP server' })).toHaveAttribute(
+      'href',
+      'https://mcp.wrixton.xyz/servers/resume'
+    )
+    const llms = await request.get('/llms.txt')
+    expect(llms.ok()).toBe(true)
+    expect(await llms.text()).toContain('https://mcp.wrixton.xyz/resume/mcp')
+  })
+
   test('root redirects visitors to the content route', async ({ page }) => {
     await page.goto('/')
     // `/` is a meta-refresh shell that forwards to `/n`.

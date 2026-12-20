@@ -1,0 +1,37 @@
+# Ryan Warren - Resume
+
+> The resume of Ryan Warren, a Seattle-based Senior Software Engineer at Stripe. Agents can read it as data from a public MCP server, or as JSON, instead of scraping the page.
+
+## MCP server
+
+The resume is a remote MCP server: Streamable HTTP, JSON-RPC over POST, public, so no token or key is needed.
+
+- [Resume MCP server](https://mcp.wrixton.xyz/resume/mcp): the endpoint. Tools: `get_resume` (the whole resume, as Markdown or JSON), `list_roles` (work history, newest first, with how long each role lasted; optionally one company's), `get_skills` (languages, tools and focus) and `search_resume` (every entry that mentions some words).
+- [Server docs](https://mcp.wrixton.xyz/servers/resume): each tool's parameters and a sample answer.
+
+Add it to Claude Code:
+
+```bash
+claude mcp add --transport http ryan-resume https://mcp.wrixton.xyz/resume/mcp
+```
+
+Or call a tool directly:
+
+```bash
+curl -s https://mcp.wrixton.xyz/resume/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_resume","arguments":{}}}'
+```
+
+## Resume
+
+- [Resume page](https://ryan.war.re/n): the resume as people see it.
+- [resume.json](https://ryan.war.re/resume.json): the same resume as JSON; the page is built from it. Months are `yyyy-MM`, an `end` of null means current, and `{years}` in a highlight is the whole years since that entry's start year.
+
+## Optional
+
+- [war.re](https://war.re/n): Ryan's personal site.
+- [wrixton.xyz](https://wrixton.xyz): side projects and the blog.
+- [GitHub](https://github.com/rwwarren)
+- [LinkedIn](https://www.linkedin.com/in/ryanwwarren)

@@ -50,8 +50,14 @@ jobs:
           yarn install --frozen-lockfile
           yarn build
 
-      - name: Install Playwright browser
+      # Each Playwright version pins its own Chromium build, and Dependabot bumps
+      # the apps in separate PRs, so their versions can differ.
+      - name: Install Playwright browser (main)
         working-directory: main
+        run: yarn playwright install --with-deps chromium
+
+      - name: Install Playwright browser (ryan)
+        working-directory: subdomains/ryan
         run: yarn playwright install --with-deps chromium
 
       - name: Capture screenshots

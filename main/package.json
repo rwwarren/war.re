@@ -37,7 +37,7 @@
     "@types/jest": "^30.0.0",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
-    "monocart-coverage-reports": "^3.3.2",
+    "monocart-coverage-reports": "^3.3.3",
     "prettier": "^3.10.3",
     "serve": "^14.2.8"
   },
